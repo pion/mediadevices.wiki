@@ -6,7 +6,7 @@ import _ "github.com/pion/mediadevices/pkg/codec/openh264"
 
 ## Registration
 
-`webrtc.H264` or `"H264"`
+* `webrtc.H264` or `"H264"`
 
 ## Dependencies
 
