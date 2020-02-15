@@ -10,4 +10,10 @@ import _ "github.com/pion/mediadevices/pkg/codec/opus"
 
 ## Dependencies
 
-[libopus](http://opus-codec.org/) - dynamic library (please follow the installation steps on the website)
+[libopus](http://opus-codec.org/) - dynamic library
+
+### Ubuntu
+
+```sh
+apt-get install libopus-dev
+```
