@@ -11,4 +11,4 @@ import _ "github.com/pion/mediadevices/pkg/codec/vpx"
 
 ## Dependencies
 
-[libvpx](https://www.webmproject.org/code/) - dynamic library (please follow the installations on the website)
+[libvpx](https://www.webmproject.org/code/) - dynamic library (please follow the installation steps on the website)
