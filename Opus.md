@@ -15,5 +15,6 @@ import _ "github.com/pion/mediadevices/pkg/codec/opus"
 ### Ubuntu
 
 ```sh
-apt-get install libopus-dev
+# libopusfile-dev required at this moment since we're still using https://github.com/hraban/opus
+apt-get install libopus-dev libopusfile-dev
 ```
