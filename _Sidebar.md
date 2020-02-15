@@ -2,14 +2,11 @@
 
 ### Driver
 
-[Camera](Camera)
-
-[Microphone](Microphone)
-
-[Screen Capture](Screen)
+* [Camera](Camera)
+* [Microphone](Microphone)
+* [Screen Capture](Screen)
 
 ### Codec
 
-[OpenH264](OpenH264)
-
-[VPX](VPX)
+* [OpenH264](OpenH264)
+* [VPX](VPX)
