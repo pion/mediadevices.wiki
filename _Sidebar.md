@@ -1,5 +1,3 @@
-## Dependencies
-
 ### Driver
 
 * [Camera](Camera)
