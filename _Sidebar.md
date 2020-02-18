@@ -1,12 +1,11 @@
-Usage
+**Usage**
 
 * Driver
   * [Camera](Camera)
   * [Microphone](Microphone)
   * [Screen Capture](Screen)
 
-#### Codec
-
-* [OpenH264](OpenH264)
-* [VPX](VPX)
-* [Opus](Opus)
+* Codec
+  * [OpenH264](OpenH264)
+  * [VPX](VPX)
+  * [Opus](Opus)
