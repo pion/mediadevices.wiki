@@ -13,5 +13,5 @@
 
 **Developer Guide**
 
-- [Driver](guide-driver)
-- [Codec](guide-codec)
+- [Driver](Driver-Developer-Guide)
+- [Codec](Codec-Developer-Guide)
