@@ -26,7 +26,7 @@ As you've seen from the driver lifecycle diagram above, `Adapter` interface cont
 
 * Open
 
-> This method opens the underlying hardware through an OS interface. At this point, the adapter user can start getting its `Properties` and get data from it through, `VideoRecord` or `AudioRecord` (I'll talk more in the next section).
+> This method opens the underlying hardware through an OS interface, might also get permission when it's needed. At this point, the adapter user can start getting its `Properties` and get data from it through, `VideoRecord` or `AudioRecord` (I'll talk more in the next section).
 
 * Close
 
