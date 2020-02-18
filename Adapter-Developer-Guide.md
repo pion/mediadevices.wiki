@@ -8,7 +8,7 @@ The design for adapter/driver is heavily based on unix design principle, **every
 
 ## How to implement a new Adapter?
 
-### Implement Adapter interface
+### 1. Implement Adapter interface
 
 First of all, any adapter has to implement the Adapter interface,
 
