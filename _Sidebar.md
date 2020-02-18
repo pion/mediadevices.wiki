@@ -1,6 +1,6 @@
 **Usage**
 
-- [Driver](Driver-Usage)
+- [Adapter](Adapter-Usage)
 
   - [Camera](Camera)
   - [Microphone](Microphone)
@@ -13,5 +13,5 @@
 
 **Developer Guide**
 
-- [Driver](Driver-Developer-Guide)
+- [Adapter](Adapter-Developer-Guide)
 - [Codec](Codec-Developer-Guide)
