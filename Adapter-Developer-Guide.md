@@ -1,6 +1,8 @@
 **This page is meant for developers who are interested in creating/maintaining new/current adapters. If you're only interested in using them, you probably want to visit the [driver usage page](Driver-Usage) instead.**
 
-In overview, all adapters have to implement the following interface:
+## Overview
+
+All adapters have to implement the following interface:
 
 ```go
 type Adapter interface {
