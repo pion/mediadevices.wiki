@@ -22,16 +22,16 @@ type Adapter interface {
 
 This interface is being used to generalize different kinds of adapters. We use this interface so that we can store it in the driver manager (I'll talk about this more later). 
 
-As you've seen from the driver lifecycle diagram above, `Adapter` interface contains 2 out of 3 mentioned methods, and `Properties`.
+As you've seen from the driver lifecycle diagram above, `Adapter` interface contains 2 out of 3 mentioned methods, and `Properties`:
 
-### Open
+* Open
 
-This method opens the underlying hardware through an OS interface. At this point, the adapter user can start getting its `Properties` and get data from it through, `VideoRecord` or `AudioRecord` (I'll talk more in the next section).
+> This method opens the underlying hardware through an OS interface. At this point, the adapter user can start getting its `Properties` and get data from it through, `VideoRecord` or `AudioRecord` (I'll talk more in the next section).
 
-### Close
+* Close
 
-Close is a cleanup method to free all used resources and stop the underlying hardware from transmitting data.
+> Close is a cleanup method to free all used resources and stop the underlying hardware from transmitting data.
 
-### Properties
+* Properties
 
-Properties return a list of `prop.Media` that the adapter supports. These values will later be chosen by the adapter user for `VideoRecord` or `AudioRecord`.
+> Properties return a list of `prop.Media` that the adapter supports. These values will later be chosen by the adapter user for `VideoRecord` or `AudioRecord`.
