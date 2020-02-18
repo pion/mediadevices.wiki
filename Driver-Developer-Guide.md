@@ -1,0 +1,1 @@
+This page is meant for developers who are interested in creating/maintaining new/current adapters. 
