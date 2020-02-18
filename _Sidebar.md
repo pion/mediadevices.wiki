@@ -1,10 +1,9 @@
-### Usage
+Usage
 
-#### Driver
-
-* [Camera](Camera)
-* [Microphone](Microphone)
-* [Screen Capture](Screen)
+* Driver
+  * [Camera](Camera)
+  * [Microphone](Microphone)
+  * [Screen Capture](Screen)
 
 #### Codec
 
