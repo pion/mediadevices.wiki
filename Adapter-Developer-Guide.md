@@ -26,15 +26,15 @@ We see that when you implement the Adapter interface, you implement the Open() a
 
 * Open
 
-> Open() opens the underlying hardware through an OS interface, might also get permission when it's needed (permission to read from the hardware). At this point, the adapter user can start getting its `Properties` and get data from it through, `VideoRecord` or `AudioRecord` (which are described below).
+> Opens the underlying hardware through an OS interface, might also get permission when it's needed (permission to read from the hardware). At this point, the adapter user can start getting its `Properties` and get data from it through, `VideoRecord` or `AudioRecord` (which are described below).
 
 * Close
 
-> Close() is a cleanup method to free all used resources and stop the underlying hardware from transmitting data.
+> Cleans up, for example, free all used resources and stop the underlying hardware from transmitting data.
 
 * Properties
 
-> Properties() returns a list of `prop.Media` that the adapter supports. These values will later be chosen by the adapter user for `VideoRecord` or `AudioRecord`.
+> Returns a list of `prop.Media` that the adapter supports. These values will later be chosen by the adapter user for `VideoRecord` or `AudioRecord`.
 
 ### 2. Implement Specialized interface
 
@@ -57,13 +57,15 @@ AudioRecorder interface {
 
 These methods do the work of getting the actual data from the hardware.
 
+The methods accept a `prop.Media` defining what the user would like from the hardware. And is chosen from a list of `prop.Media` given to the user when they call properties(). 
+
+Which interacts with the hardware to get video as raw bytes, decodes the raw bytes into frames, and returns Reader. A call to Read() on this provides the decoded data. 
+
 #### VideoRecord Interface
 
 You must implement the VideoRecord method. 
 
-Which interacts with the hardware to get video as raw bytes, decodes the raw bytes into frames, and returns a video.Reader.
-
-The decoded data is accessed by calling Read(). 
+Returns a video.Reader.
 
 ```go
 package video
@@ -77,9 +79,7 @@ type Reader interface {
 
 You must implement the AudioRecord method. 
 
-Which interacts with the hardware to get audio as raw bytes, decodes the raw bytes into frames, and returns an audio.Reader. 
-
-The decoded data is accessed by calling Read(). 
+Returns an audio.Reader. 
 
 ```go
 package audio
