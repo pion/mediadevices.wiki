@@ -57,39 +57,53 @@ AudioRecorder interface {
 
 These methods do the work of getting the actual data from the hardware.
 
-#### VideoRecord()
+#### VideoRecord Interface
 
 You must implement the VideoRecord method. 
 
-Which interacts with the hardware to get frames and returns a video.Reader.
+Which interacts with the hardware to get video as raw bytes, decodes the raw bytes into frames, and returns a video.Reader.
+
+The decoded data is accessed by calling Read(). 
 
 ```go
-type video.Reader interface {
+package video
+
+type Reader interface {
 	Read() (img image.Image, err error)
 }
 ```
 
-#### AudioRecord()
+#### AudioRecord Interface
 
-You must implement the AudioRecord method. This interacts with the hardware to get audio frames and returns a audio.Reader.
+You must implement the AudioRecord method. 
+
+Which interacts with the hardware to get audio as raw bytes, decodes the raw bytes into frames, and returns an audio.Reader. 
+
+The decoded data is accessed by calling Read(). 
 
 ```go
-type audio.Reader interface {
+package audio
+
+type Reader interface {
 	Read(samples [][2]float32) (n int, err error)
 }
 ````
 
 ##### Stereo Channel 
 
-The L and the R are simply floating point numbers in the range of [0,1], this number represents the amplitude at a given time. 
+The L and the R are samples, simply floating point numbers in the range of [0,1], this number represents the amplitude at a given time. 
 
 In stereo, a datapoint is a 'LR pair' which represent what input we are giving the left ear and independent input we are giving to the right ear at this point in time.
 
 We consider a 'LR pair' as a datapoint and a frame as a list of 'LR pairs. 
 
+Bringing these concepts together, the Read method returns a 2D array with the first array representing the 
+
 ##### Mono Channel
 
-This is the same concept as Stereo Channel, except for we consider ourselves giving the listener the same sound to both ears, so instead of 'LR pairs' we have 'LL pairs' / 'RR pairs'. This is how you are expected to encode the audio.
+This is the same concept as Stereo Channel, except for we consider ourselves giving the listener the same sound to both ears, so instead of 'LR pairs' we have 'LL pairs' / 'RR pairs'.
+
+Basically it returns two copies of the same sample.
 
 
 ### 3. Register yourself 
