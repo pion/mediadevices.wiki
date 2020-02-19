@@ -128,7 +128,7 @@ You should define a type for your Adapter to hold necessary information.
 
 You should then create an instance of your type and pass this to the Register method
 
-```
+```go
 driver.GetManager().Register(<DEVICE_INSTANCE>, driver.Info{
 	Label: <ADAPTER_LABEL>,
 	DeviceType: driver.<DEVICE_TYPE>,
