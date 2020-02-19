@@ -115,7 +115,7 @@ You must register yourself to allow your adapter to be discoverable.
 Your device type is exactly one of these:
 * Camera 
 * Screen
-** for screen-sharing
+  * for screen-sharing
 * Microphone
 
 #### Adapter Label
@@ -143,8 +143,8 @@ The driver manager manages the Adapters in various ways.
 
 Including: 
 * The state of each adapter
-** ex. Adapter a is open, Adapter b is running
+  * ex. Adapter a is open, Adapter b is running
 * Metadata about each adapter
-** ...
-** Unique id's
+  * ...
+  * Unique id's
 * A list of adapters
