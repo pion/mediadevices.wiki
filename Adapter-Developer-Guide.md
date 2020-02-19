@@ -10,7 +10,7 @@ The design for adapter/driver is heavily based on unix design principle, **every
 
 ### 1. Implement Adapter interface
 
-First of all, any adapter has to implement the Adapter interface,
+Adapters must implement the Adapter interface.
 
 ```go
 type Adapter interface {
@@ -20,7 +20,7 @@ type Adapter interface {
 }
 ```
 
-This interface is being used to generalize different kinds of adapters. We use this interface so that we can store it in the driver manager (I'll talk about this more later). 
+This interface is being used to generalize different kinds of adapters. We use this interface so that we can store it in the driver manager. 
 
 We see that when you implement the Adapter interface, you implement the Open() and Close() methods shown in the Driver Lifecycle diagram above. 
 
@@ -134,3 +134,17 @@ driver.GetManager().Register(<DEVICE_INSTANCE>, driver.Info{
 	DeviceType: driver.<DEVICE_TYPE>,
 })
 ```
+
+## What is a driver manager?
+
+The driver manager manages the Adapters in various ways. 
+
+//TODO: add details
+
+Including: 
+* The state of each adapter
+** ex. Adapter a is open, Adapter b is running
+* Metadata about each adapter
+** ...
+** Unique id's
+* A list of adapters
