@@ -88,45 +88,48 @@ type Reader interface {
 	Read(samples [][2]float32) (n int, err error)
 }
 ````
+**How to format frames? **
 
-##### Stereo Channel 
+Stereo Channel 
 
-The L and the R are samples, simply floating point numbers in the range of [0,1], this number represents the amplitude at a given time. 
+> The L and the R are samples, simply floating point numbers in the range of [0,1], this number represents the amplitude at a given time. 
 
-In stereo, a datapoint is a 'LR pair' which represent what input we are giving the left ear and independent input we are giving to the right ear at this point in time.
+> In stereo, a datapoint is a 'LR pair' which represent what input we are giving the left ear and independent input we are giving to the right ear at this point in time.
 
-We consider a 'LR pair' as a datapoint and a frame as a list of 'LR pairs. 
+> We consider a 'LR pair' as a datapoint and a frame as a list of 'LR pairs. 
 
-Bringing these concepts together, the Read method returns a 2D array with the first array representing the 
+> Bringing these concepts together, the Read method returns a 2D array with the first array representing the 
 
-##### Mono Channel
+Mono Channel
 
-This is the same concept as Stereo Channel, except for we consider ourselves giving the listener the same sound to both ears, so instead of 'LR pairs' we have 'LL pairs' / 'RR pairs'.
+> This is the same concept as Stereo Channel, except for we consider ourselves giving the listener the same sound to both ears, so instead of 'LR pairs' we have 'LL pairs' / 'RR pairs'.
 
-Basically it returns two copies of the same sample.
+> Basically it returns two copies of the same sample.
 
 
 ### 3. Register yourself 
 
 You must register yourself to allow your adapter to be discoverable.
 
-#### Device Type
+**To do so you must provide:**
 
-Your device type is exactly one of these:
-* Camera 
-* Screen
-  * for screen-sharing
-* Microphone
+Device Instance
 
-#### Adapter Label
+> You should define a type for your Adapter to hold necessary information. Then create an instance of your type.
 
-A label for your adapter (for metadata). A string.
+Adapter Label
 
-#### Device Instance
+> A label for your adapter (for metadata). A string.
 
-You should define a type for your Adapter to hold necessary information.
+Device Type
 
-You should then create an instance of your type and pass this to the Register method
+> Your device type is exactly one of these:
+>   * Camera 
+>   * Screen
+>     * for screen-sharing
+>   * Microphone
+
+#### Pass Information to Manager
 
 ```go
 driver.GetManager().Register(<DEVICE_INSTANCE>, driver.Info{
@@ -148,3 +151,4 @@ Including:
   * ...
   * Unique id's
 * A list of adapters
+  * providing discoverability to adapters
