@@ -22,16 +22,86 @@ type Adapter interface {
 
 This interface is being used to generalize different kinds of adapters. We use this interface so that we can store it in the driver manager (I'll talk about this more later). 
 
-As you've seen from the driver lifecycle diagram above, `Adapter` interface contains 2 out of 3 mentioned methods, and `Properties`:
+We see that when you implement the Adapter interface, you implement the Open() and Close() methods shown in the Driver Lifecycle diagram above. 
 
 * Open
 
-> This method opens the underlying hardware through an OS interface, might also get permission when it's needed. At this point, the adapter user can start getting its `Properties` and get data from it through, `VideoRecord` or `AudioRecord` (I'll talk more in the next section).
+> Open() opens the underlying hardware through an OS interface, might also get permission when it's needed (permission to read from the hardware). At this point, the adapter user can start getting its `Properties` and get data from it through, `VideoRecord` or `AudioRecord` (which are described below).
 
 * Close
 
-> Close is a cleanup method to free all used resources and stop the underlying hardware from transmitting data.
+> Close() is a cleanup method to free all used resources and stop the underlying hardware from transmitting data.
 
 * Properties
 
-> Properties return a list of `prop.Media` that the adapter supports. These values will later be chosen by the adapter user for `VideoRecord` or `AudioRecord`.
+> Properties() returns a list of `prop.Media` that the adapter supports. These values will later be chosen by the adapter user for `VideoRecord` or `AudioRecord`.
+
+### 2. Implement Specialized interface
+
+Each adapter must implement either 
+
+```go
+type VideoRecorder interface {
+	VideoRecord(p prop.Media) (r video.Reader, err error)
+}
+```
+
+or 
+
+```go
+type 
+AudioRecorder interface {
+	AudioRecord(p prop.Media) (r audio.Reader, err error)
+}
+```
+
+These methods do the work of getting the actual data from the hardware.
+
+#### VideoRecord
+
+You must implement the VideoRecord method. This interacts with the hardware to get frames.
+
+// TODO: add detail
+
+#### AudioRecord
+
+You must implement the AudioRecord method. This interacts with the hardware to get audio frames.
+
+Where we consider a 'LR pair' as a datapoint and a frame as a list of LR pairs. 
+
+The L and the R are simply floating point numbers in the range of [0,1]. Which represent the audio's volume
+
+In stereo, a datapoint is a 'LR pair' which 
+
+
+We usually consider audio as having either stereo or mono channels. 
+Where stereo is sort of a list of LR pairs (where 
+
+### 3. Register yourself 
+
+You must register yourself to allow your adapter to be discoverable.
+
+#### Device Type
+
+Your device type is exactly one of these:
+* Camera 
+* Screen
+** for screen-sharing
+* Microphone
+
+#### Adapter Label
+
+A label for your adapter (for metadata). A string.
+
+#### Device Instance
+
+You should define a type for your Adapter to hold necessary information.
+
+You should then create an instance of your type and pass this to the Register method
+
+```
+driver.GetManager().Register(<DEVICE_INSTANCE>, driver.Info{
+	Label: <ADAPTER_LABEL>,
+	DeviceType: driver.<DEVICE_TYPE>,
+})
+```
