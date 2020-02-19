@@ -57,15 +57,27 @@ AudioRecorder interface {
 
 These methods do the work of getting the actual data from the hardware.
 
-#### VideoRecord
+#### VideoRecord()
 
-You must implement the VideoRecord method. This interacts with the hardware to get frames.
+You must implement the VideoRecord method. 
 
-// TODO: add detail
+Which interacts with the hardware to get frames and returns a video.Reader.
 
-#### AudioRecord
+```go
+type video.Reader interface {
+	Read() (img image.Image, err error)
+}
+```
 
-You must implement the AudioRecord method. This interacts with the hardware to get audio frames.
+#### AudioRecord()
+
+You must implement the AudioRecord method. This interacts with the hardware to get audio frames and returns a audio.Reader.
+
+```go
+type audio.Reader interface {
+	Read(samples [][2]float32) (n int, err error)
+}
+````
 
 ##### Stereo Channel 
 
