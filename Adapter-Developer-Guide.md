@@ -67,15 +67,18 @@ You must implement the VideoRecord method. This interacts with the hardware to g
 
 You must implement the AudioRecord method. This interacts with the hardware to get audio frames.
 
-Where we consider a 'LR pair' as a datapoint and a frame as a list of LR pairs. 
+##### Stereo Channel 
 
-The L and the R are simply floating point numbers in the range of [0,1]. Which represent the audio's volume
+The L and the R are simply floating point numbers in the range of [0,1], this number represents the amplitude at a given time. 
 
-In stereo, a datapoint is a 'LR pair' which 
+In stereo, a datapoint is a 'LR pair' which represent what input we are giving the left ear and independent input we are giving to the right ear at this point in time.
 
+We consider a 'LR pair' as a datapoint and a frame as a list of 'LR pairs. 
 
-We usually consider audio as having either stereo or mono channels. 
-Where stereo is sort of a list of LR pairs (where 
+##### Mono Channel
+
+This is the same concept as Stereo Channel, except for we consider ourselves giving the listener the same sound to both ears, so instead of 'LR pairs' we have 'LL pairs' / 'RR pairs'. This is how you are expected to encode the audio.
+
 
 ### 3. Register yourself 
 
