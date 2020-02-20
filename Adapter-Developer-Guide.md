@@ -92,7 +92,7 @@ Stereo Channel
 
 * We consider a 'LR pair' as a data point and a frame as a list of 'LR pairs. 
 
-* Bringing these concepts together, the Read method returns a 2D array with the first array representing the 
+* Bringing these concepts together, the Read method returns a 2D array with the first array representing the pairs. And, the second dimension represents the LR values.
 
 Mono Channel
 
