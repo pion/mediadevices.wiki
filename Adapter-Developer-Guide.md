@@ -10,7 +10,7 @@ The design for adapter/driver is heavily based on unix design principle, where *
 
 ### 1. Implement Adapter interface
 
-Adapters must implement the Adapter interface.
+Adapters must implement the Adapter interface. This interface is being used to generalize different kinds of adapters. We use this interface so that we can store it in the driver manager. 
 
 ```go
 type Adapter interface {
@@ -19,8 +19,6 @@ type Adapter interface {
 	Properties() []prop.Media
 }
 ```
-
-This interface is being used to generalize different kinds of adapters. We use this interface so that we can store it in the driver manager. 
 
 #### Open
 
