@@ -52,7 +52,7 @@ type AudioRecorder interface {
 
 These methods do the work of getting the actual data from the hardware.
 
-The methods accept a `prop.Media` defining what the user would like from the hardware. And is chosen from a list of `prop.Media` given to the user when they call properties(). 
+The methods accept a `prop.Media` defining what the user would like from the hardware. And is chosen from a list of `prop.Media` given to the user when they call `Properties()`. 
 
 Which interacts with the hardware to get video as raw bytes, decodes the raw bytes into frames, and returns Reader. A call to Read() on this provides the decoded data. 
 
