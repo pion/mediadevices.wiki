@@ -2,7 +2,7 @@
 
 # Overview
 
-The design for adapter/driver is heavily based on unix design principle, **everything is a file**. Therefore, you can always think of any adapter as a file, you open the adapter, read from it, and then close it:
+The design for adapter/driver is heavily based on unix design principle, where **everything is a file**. Therefore, you can always think of any adapter as a file, you open the adapter, read from it, and then close it:
 
 ![Driver Lifecycle](https://raw.githubusercontent.com/pion/mediadevices/master/img/driver-lifecycle.png)
 
