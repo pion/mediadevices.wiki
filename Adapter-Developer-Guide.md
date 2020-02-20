@@ -22,17 +22,17 @@ type Adapter interface {
 
 This interface is being used to generalize different kinds of adapters. We use this interface so that we can store it in the driver manager. 
 
-* Open
+#### Open
 
-> Opens the underlying hardware through an OS interface, might also get permission when it's needed (permission to read from the hardware). At this point, the adapter user can start getting its `Properties` and get data from it through, `VideoRecord` or `AudioRecord` (which are described below).
+Opens the underlying hardware through an OS interface, might also get permission when it's needed (permission to read from the hardware). At this point, the adapter user can start getting its `Properties` and get data from it through, `VideoRecord` or `AudioRecord` (which are described below).
 
-* Close
+#### Close
 
-> Cleans up, for example, free all used resources and stop the underlying hardware from transmitting data.
+Cleans up, for example, free all used resources and stop the underlying hardware from transmitting data.
 
-* Properties
+#### Properties
 
-> Returns a list of `prop.Media` that the adapter supports. These values will later be chosen by the adapter user for `VideoRecord` or `AudioRecord`.
+Returns a list of `prop.Media` that the adapter supports. These values will later be chosen by the adapter user for `VideoRecord` or `AudioRecord`.
 
 ### 2. Implement Specialized interface
 
