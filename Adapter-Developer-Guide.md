@@ -22,8 +22,6 @@ type Adapter interface {
 
 This interface is being used to generalize different kinds of adapters. We use this interface so that we can store it in the driver manager. 
 
-We see that when you implement the Adapter interface, you implement the Open() and Close() methods shown in the Driver Lifecycle diagram above. 
-
 * Open
 
 > Opens the underlying hardware through an OS interface, might also get permission when it's needed (permission to read from the hardware). At this point, the adapter user can start getting its `Properties` and get data from it through, `VideoRecord` or `AudioRecord` (which are described below).
