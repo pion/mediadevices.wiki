@@ -37,6 +37,8 @@ Returns a list of `prop.Media` that the adapter supports. These values will late
 Each adapter must implement either 
 
 ```go
+package driver
+
 type VideoRecorder interface {
 	VideoRecord(p prop.Media) (r video.Reader, err error)
 }
@@ -45,6 +47,8 @@ type VideoRecorder interface {
 or 
 
 ```go
+package driver
+
 type AudioRecorder interface {
 	AudioRecord(p prop.Media) (r audio.Reader, err error)
 }
@@ -56,11 +60,7 @@ The methods accept a `prop.Media` defining what the user would like from the har
 
 Which interacts with the hardware to get video/audio as raw bytes, decodes the raw bytes into frames, and returns `video.Reader` or `audio.Reader`. A call to `Read()` on the reader provides the decoded data.
 
-#### VideoRecord Interface
-
-You must implement the VideoRecord method. 
-
-Returns a video.Reader.
+#### Video Reader Interface
 
 ```go
 package video
@@ -70,11 +70,7 @@ type Reader interface {
 }
 ```
 
-#### AudioRecord Interface
-
-You must implement the AudioRecord method. 
-
-Returns an audio.Reader. 
+#### Audio Reader Interface
 
 ```go
 package audio
@@ -83,6 +79,7 @@ type Reader interface {
 	Read(samples [][2]float32) (n int, err error)
 }
 ````
+
 **How to format frames?**
 
 Stereo Channel 
