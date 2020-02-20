@@ -45,8 +45,7 @@ type VideoRecorder interface {
 or 
 
 ```go
-type 
-AudioRecorder interface {
+type AudioRecorder interface {
 	AudioRecord(p prop.Media) (r audio.Reader, err error)
 }
 ```
