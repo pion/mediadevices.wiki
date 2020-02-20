@@ -70,6 +70,8 @@ type Reader interface {
 }
 ```
 
+TODO: More description
+
 #### Audio Reader Interface
 
 ```go
