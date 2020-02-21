@@ -1,17 +1,17 @@
 **Usage**
 
-- Driver
+- [Adapter](Adapter-Usage)
 
   - [Camera](Camera)
   - [Microphone](Microphone)
   - [Screen Capture](Screen)
 
-- Codec
+- [Codec](Codec-Usage)
   - [OpenH264](OpenH264)
   - [VPX](VPX)
   - [Opus](Opus)
 
 **Developer Guide**
 
-- Driver
-- Codec
+- [Adapter](Adapter-Developer-Guide)
+- [Codec](Codec-Developer-Guide)
