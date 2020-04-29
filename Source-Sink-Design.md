@@ -9,12 +9,6 @@ Currently, the design is tightly coupled to webrtc.
 
 # Design
 
-```go
-type Source interface {
-  Property() prop.Media
-}
-```
-
 Pipeline
 ```go
 func Rotate(s Source, degree int) (Source, error) {
@@ -29,6 +23,22 @@ func Rotate(s Source, degree int) (Source, error) {
     // rotate img
     return
   }))
+}
+```
+
+```go
+type Source interface {
+  
+}
+```
+
+```go
+type Tracker interface {
+	Track() *webrtc.Track
+	LocalTrack() LocalTrack
+	Stop()
+	OnEnded(func(error))
+        Source() Source
 }
 ```
 
