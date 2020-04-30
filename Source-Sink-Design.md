@@ -4,7 +4,8 @@
 * Easy to use
 
 # Problem
-Currently, the design is tightly coupled to webrtc.
+* The current design is tightly coupled to WebRTC, it feels awkward if being used for other use cases
+* The [simple example](https://github.com/pion/mediadevices/tree/e940ad601704eb2751f2d6f5019b1732e1807319/examples/simple) is not actually that simple 😓
 
 
 # Design
