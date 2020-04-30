@@ -86,9 +86,13 @@ func (pc *PeerConnection) AddTransceiverFromTrack(track mediadevices.Track, ...)
 ## WebRTC
 
 ```go
+package main
+
 import (
-  "github.com/pion/webrtc"
-  extwebrtc "github.com/pion/mediadevices/pkg/ext/webrtc"
+       "github.com/pion/webrtc/v2"
+       "github.com/pion/mediadevices"
+       extwebrtc "github.com/pion/mediadevices/pkg/ext/webrtc"
+       "github.com/pion/mediadevices/pkg/codec/x264"
 )
 
 func main() {
@@ -96,7 +100,6 @@ func main() {
        s, err := mediadevices.GetUserMedia(mediadevices.MediaStreamConstraints{
 		Audio: func(c *mediadevices.MediaTrackConstraints) {},
 		Video: func(c *mediadevices.MediaTrackConstraints) {
-			c.FrameFormat = frame.FormatYUY2
 			c.Width = 640
 			c.Height = 480
 		},
@@ -118,10 +121,16 @@ func main() {
 ## Non WebRTC
 
 ```go
+package main
+
+import (
+       "github.com/pion/webrtc/v2"
+       "github.com/pion/mediadevices"
+)
+
 func main() {
        s, err := mediadevices.GetUserMedia(mediadevices.MediaStreamConstraints{
 		Video: func(c *mediadevices.MediaTrackConstraints) {
-			c.FrameFormat = frame.FormatYUY2
 			c.Width = 640
 			c.Height = 480
 		},
