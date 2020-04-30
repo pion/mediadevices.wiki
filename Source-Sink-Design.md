@@ -84,11 +84,13 @@ type PeerConnection struct {
 func NewPeerConnection(pc *webrtc.PeerConnection, ...func(*Option)*Option) *PeerConnection {}
 
 func (pc *PeerConnection) AddTransceiverFromTrack(track mediadevices.Track, ...) {
-  // step 1: find common supported codec from pc.opt and mediaengine
+  // step 1: cast track to either VideoTrack or AudioTrack
 
-  // step 2: get source from track and create an encoder based on it
+  // step 2: find common supported codec from pc.opt and mediaengine
 
-  // step 3: create an internal track and write samples to it
+  // step 3: get a new reader from track and create an encoder based on it
+
+  // step 4: create an internal track and write samples to it
 }
 
 // Overlay some other methods and hide some methods that we can't support
