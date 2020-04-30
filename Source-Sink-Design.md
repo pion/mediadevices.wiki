@@ -10,8 +10,9 @@ Currently, the design is tightly coupled to webrtc.
 # Design
 
 ```go
-// package mediadevices
-func GetUserMedia(...) {}
+package mediadevices
+
+func GetUserMedia(c mediadevices.MediaStreamConstraints) {}
 
 type Track interface {
   ID()
