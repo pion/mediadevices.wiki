@@ -14,7 +14,7 @@ Location: [root](https://github.com/pion/mediadevices/tree/e940ad601704eb2751f2d
 ```go
 package mediadevices
 
-func GetUserMedia(c mediadevices.MediaStreamConstraints) {}
+func GetUserMedia(c MediaStreamConstraints) MediaStream {}
 
 type Track interface {
   ID()
