@@ -35,6 +35,7 @@ type Writer interface {
 }
 
 type Source interface {
+  Reader
   AddOrUpdateSink(Writer)
   RemoveSink(Writer)
 }
@@ -46,6 +47,7 @@ type Writer interface {
 }
 
 type Source interface {
+  Reader
   AddOrUpdateSink(Writer)
   RemoveSink(Writer)
 }
