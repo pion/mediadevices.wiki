@@ -47,9 +47,9 @@ type AudioSource interface {
 
 Location: root/pkg/ext/webrtc
 ```go
+// The whole purpose of this package is to experiment with extending mediadevices to webrtc.
+// And, hopefully, we can come up with good interfaces which later can be merged to the main webrtc package.
 package webrtc
-
-// The whole purpose of this package is to experiment with extending mediadevices to webrtc. And, hopefully, we can come up with good interfaces which later can be merged to the main webrtc package.
 
 type Option struct {
   videoEncoders []codec.VideoEncoderBuilder
