@@ -1,5 +1,5 @@
 # Goal
-* Provide a standard way of receiving or sending media data
+* Provide a standard way of reading media data
 * Provide an extension to non-webrtc applications
 * Easy to use
 
