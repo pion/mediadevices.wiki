@@ -29,20 +29,6 @@ type AudioTrack interface {
   Source() audio.Source
 }
 
-// package video
-
-type Writer interface {
-  Write(frame image.Image) error
-}
-
-// package audio
-
-type Writer interface {
-  Write(chunk wave.Audio) error
-}
-
-// package pipeline
-
 type VideoSource interface {
   Transform(fns ...video.TransformFunc)
   NewReader() video.Reader
@@ -53,6 +39,18 @@ type AudioSource interface {
   Transform(fns ...audio.TransformFunc)
   NewReader() audio.Reader
   RemoveReader(audio.Reader)
+}
+
+// package video
+
+type Writer interface {
+  Write(frame image.Image) error
+}
+
+// package audio
+
+type Writer interface {
+  Write(chunk wave.Audio) error
 }
 
 // ext/webrtc
