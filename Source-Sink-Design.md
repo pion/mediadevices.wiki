@@ -79,7 +79,7 @@ func (pc *PeerConnection) AddTransceiverFromTrack(track mediadevices.Track, ...)
 
   // step 2: get source from track and create an encoder based on it
 
-  // step 3: 
+  // step 3: create an internal track and write samples to it
 }
 
 // Overlay some other methods and hide some methods that we can't support
