@@ -35,7 +35,7 @@ type Writer interface {
 }
 
 type Source interface {
-  Reader
+  Transform(fns ...TransformFunc)
   AddOrUpdateSink(Writer)
   RemoveSink(Writer)
 }
@@ -47,7 +47,7 @@ type Writer interface {
 }
 
 type Source interface {
-  Reader
+  Transform(fns ...TransformFunc)
   AddOrUpdateSink(Writer)
   RemoveSink(Writer)
 }
