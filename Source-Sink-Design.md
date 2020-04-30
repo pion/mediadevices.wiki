@@ -33,6 +33,8 @@ type AudioTrack interface {
 }
 
 type VideoSource interface {
+  // Transform transforms the underlying video source. When the source is transformed, all of the readers
+  // that were created by calling NewReader will get the transformed version.
   Transform(fns ...video.TransformFunc)
   NewReader() video.Reader
   RemoveReader(video.Reader)
