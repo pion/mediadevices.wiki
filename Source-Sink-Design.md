@@ -87,7 +87,7 @@ Example
 ```go
 func main() {
        ...
-       s, err := md.GetUserMedia(mediadevices.MediaStreamConstraints{
+       s, err := mediadevices.GetUserMedia(mediadevices.MediaStreamConstraints{
 		Audio: func(c *mediadevices.MediaTrackConstraints) {},
 		Video: func(c *mediadevices.MediaTrackConstraints) {
 			c.FrameFormat = frame.FormatYUY2
