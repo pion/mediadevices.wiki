@@ -24,12 +24,12 @@ type Track interface {
 
 type VideoTrack interface {
   Track
-  Source() VideoSource
+  VideoSource
 }
 
 type AudioTrack interface {
   Track
-  Source() AudioSource
+  AudioSource
 }
 
 type VideoSource interface {
@@ -128,8 +128,7 @@ func main() {
        
        track := s.GetTracks()[0]
        videoTrack := track.(mediadevices.VideoTrack)
-       videoSource = videoTrack.Source()
-       videoReader := video.NewReader()
+       videoReader := videoTrack.NewReader()
        // Do whatever with this videoReader
 }
 ```
