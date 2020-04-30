@@ -23,12 +23,12 @@ type Track interface {
 
 type VideoTrack interface {
   Track
-  Source() video.Source
+  Source() VideoSource
 }
 
 type AudioTrack interface {
   Track
-  Source() audio.Source
+  Source() AudioSource
 }
 
 type VideoSource interface {
@@ -41,24 +41,6 @@ type AudioSource interface {
   Transform(fns ...audio.TransformFunc)
   NewReader() audio.Reader
   RemoveReader(audio.Reader)
-}
-```
-
-Location: [root/pkg/io/video](https://github.com/pion/mediadevices/tree/e940ad601704eb2751f2d6f5019b1732e1807319/pkg/io/video)
-```go
-package video
-
-type Writer interface {
-  Write(frame image.Image) error
-}
-```
-
-Location: [root/pkg/io/audio](https://github.com/pion/mediadevices/tree/e940ad601704eb2751f2d6f5019b1732e1807319/pkg/io/audio)
-```go
-package audio
-
-type Writer interface {
-  Write(chunk wave.Audio) error
 }
 ```
 
