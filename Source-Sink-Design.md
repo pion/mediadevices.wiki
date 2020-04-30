@@ -113,6 +113,27 @@ func main() {
 }
 ```
 
+## Non WebRTC
+
+```go
+func main() {
+       ...
+       s, err := mediadevices.GetUserMedia(mediadevices.MediaStreamConstraints{
+		Video: func(c *mediadevices.MediaTrackConstraints) {
+			c.FrameFormat = frame.FormatYUY2
+			c.Width = 640
+			c.Height = 480
+		},
+       })
+       
+       track := s.GetTracks()[0]
+       videoTrack := track.(mediadevices.VideoTrack)
+       videoSource = videoTrack.Source()
+       videoReader := video.NewReader()
+       // Do whatever with this videoReader
+}
+```
+
 # Reference
 
 * https://w3c.github.io/mediacapture-main/#the-model-sources-sinks-constraints-and-settings
