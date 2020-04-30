@@ -94,6 +94,11 @@ func (pc *PeerConnection) AddTransceiverFromTrack(track mediadevices.Track, ...)
 
 Example
 ```go
+import (
+  "github.com/pion/webrtc"
+  extwebrtc "github.com/pion/mediadevices/pkg/ext/webrtc"
+)
+
 func main() {
        ...
        s, err := mediadevices.GetUserMedia(mediadevices.MediaStreamConstraints{
