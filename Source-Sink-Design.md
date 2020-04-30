@@ -94,7 +94,10 @@ func (pc *PeerConnection) AddTransceiverFromTrack(track mediadevices.Track, ...)
 // Overlay some other methods and hide some methods that we can't support
 ```
 
-Example
+# Example
+
+## WebRTC
+
 ```go
 import (
   "github.com/pion/webrtc"
