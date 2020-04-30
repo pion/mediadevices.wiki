@@ -17,7 +17,7 @@ package mediadevices
 func GetUserMedia(c MediaStreamConstraints) MediaStream {}
 
 type Track interface {
-  ID()
+  ID() string
   Stop()
   OnEnded(func(error))
 }
