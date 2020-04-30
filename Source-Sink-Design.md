@@ -58,8 +58,8 @@ type Option struct {
   audioEncoders []codec.AudioEncoderBuilder
 }
 
-func WithVideoEncoders(encoders ...codec.VideoEncoderBuilder) func(*Option)*Option
-func WithAudioEncoders(encoders ...codec.AudioEncoderBuilder) func(*Option)*Option
+func WithVideoEncoders(encoders ...codec.VideoEncoderBuilder) func(*Option)*Option {}
+func WithAudioEncoders(encoders ...codec.AudioEncoderBuilder) func(*Option)*Option {}
 
 type PeerConnection struct {
   pc *webrtc.PeerConnection
