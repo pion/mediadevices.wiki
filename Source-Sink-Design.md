@@ -10,6 +10,8 @@ Currently, the design is tightly coupled to webrtc.
 # Design
 
 ```go
+// package mediadevices
+
 type Track interface {
   ID()
   Stop()
@@ -18,15 +20,16 @@ type Track interface {
 
 type VideoTrack interface {
   Track
-  Source() video.Reader
+  Source() video.Source
 }
 
 type AudioTrack interface {
   Track
-  Source() audio.Reader
+  Source() audio.Source
 }
 
 // package video
+
 type Writer interface {
   Write(frame image.Image) error
 }
@@ -37,6 +40,7 @@ type Source interface {
 }
 
 // package audio
+
 type Writer interface {
   Write(chunk wave.Audio) error
 }
