@@ -45,14 +45,14 @@ type Writer interface {
 
 type VideoSource interface {
   Transform(fns ...video.TransformFunc)
-  AddOrUpdateSink(video.Writer)
-  RemoveSink(video.Writer)
+  NewReader() video.Reader
+  RemoveReader(video.Reader)
 }
 
 type AudioSource interface {
   Transform(fns ...audio.TransformFunc)
-  AddOrUpdateSink(audio.Writer)
-  RemoveSink(audio.Writer)
+  NewReader() audio.Reader
+  RemoveReader(audio.Reader)
 }
 
 // ext/webrtc
