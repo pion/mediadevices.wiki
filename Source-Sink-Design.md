@@ -9,36 +9,21 @@ Currently, the design is tightly coupled to webrtc.
 
 # Design
 
-Pipeline
 ```go
-func Rotate(s Source, degree int) (Source, error) {
-  // do validations early, so we don't waste time validating in the streaming part
-  r, ok := s.(video.Reader)
-  if !ok {
-    return nil, fmt.Errorf("expected a video source")
-  }
-
-  return NewVideoSource(s.Property(), video.ReaderFunc(func() (img image.Image, err error) {
-    img, err = r.Read()
-    // rotate img
-    return
-  }))
+type Track interface {
+  ID()
+  Stop()
+  OnEnded(func(error))
 }
-```
 
-```go
-type Source interface {
-  
+type VideoTrack interface {
+  Track
+  Source() video.Reader
 }
-```
 
-```go
-type Tracker interface {
-	Track() *webrtc.Track
-	LocalTrack() LocalTrack
-	Stop()
-	OnEnded(func(error))
-        Source() Source
+type AudioTrack interface {
+  Track
+  Source() audio.Reader
 }
 ```
 
@@ -53,10 +38,14 @@ Example
 		},
 	})
 
+        x264Params, _ := x264.NewParams()
+        webrtcSinkGen := NewWebrtcSinkGen(pc, x264Params)
+        
+
         for _, tracker := range s.GetTracks() {
-		t := tracker.Track()
+		sink := webrtcSinkGen(tracker)
 		_, err = peerConnection.AddTransceiverFromTrack(t,
-			webrtc.RtpTransceiverInit{
+ 			webrtc.RtpTransceiverInit{
 				Direction: webrtc.RTPTransceiverDirectionSendonly,
 			},
 		)
