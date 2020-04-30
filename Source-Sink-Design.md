@@ -85,6 +85,8 @@ func (pc *PeerConnection) AddTransceiverFromTrack(track mediadevices.Track, ...)
 
 Example
 ```go
+func main() {
+       ...
        s, err := md.GetUserMedia(mediadevices.MediaStreamConstraints{
 		Audio: func(c *mediadevices.MediaTrackConstraints) {},
 		Video: func(c *mediadevices.MediaTrackConstraints) {
@@ -104,17 +106,5 @@ Example
 			},
 		)
 	}
-```
-
-```go
-func UpdatableVideoReader(src video.Reader) (r video.Reader, update func(video.TransformFunc)) {
-  transformed := src
-  update = func(t video.TransformFunc) {
-    transformed = t(src)
-  }
-
-  return video.ReaderFunc(func() (image.Image, error) {
-    return transformed.Read()
-  })
 }
 ```
