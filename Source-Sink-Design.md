@@ -12,6 +12,16 @@ Currently, the design is tightly coupled to webrtc.
 ```go
 // package mediadevices
 
+type MediaDevicesOption func(*MediaDevices)*MediaDevices
+func WithVideoEncoders(encoders ...codec.VideoEncoderBuilder) MediaDevicesOption {}
+func WithAudioEncoders(encoders ...codec.AudioEncoderBuilder) MediaDevicesOption {}
+
+func NewMediaDevices(opts ...MediaDevivesOption) *MediaDevices {}
+
+func EnhancePeerConnection(pc *webrtc.PeerConnection) *PeerConnection {}
+
+type PeerConnection struct {}
+
 type Track interface {
   ID()
   Stop()
