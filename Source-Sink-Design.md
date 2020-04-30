@@ -25,6 +25,26 @@ type AudioTrack interface {
   Track
   Source() audio.Reader
 }
+
+// package video
+type Writer interface {
+  Write(frame image.Image) error
+}
+
+type Source interface {
+  AddOrUpdateSink(Writer)
+  RemoveSink(Writer)
+}
+
+// package audio
+type Writer interface {
+  Write(chunk wave.Audio) error
+}
+
+type Source interface {
+  AddOrUpdateSink(Writer)
+  RemoveSink(Writer)
+}
 ```
 
 Example
