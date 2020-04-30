@@ -41,20 +41,28 @@ type AudioSource interface {
   NewReader() audio.Reader
   RemoveReader(audio.Reader)
 }
+```
 
-// package video
+location: pkg/io/video
+```go
+package video
 
 type Writer interface {
   Write(frame image.Image) error
 }
+```
 
-// package audio
+location: pkg/io/audio
+```go
+package audio
 
 type Writer interface {
   Write(chunk wave.Audio) error
 }
 
-// ext/webrtc
+location: pkg/ext/webrtc
+```go
+package webrtc
 
 // The whole purpose of this package is to experiment with extending mediadevices to webrtc. And, hopefully, we can come up with good interfaces which later can be merged to the main webrtc package.
 
