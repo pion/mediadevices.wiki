@@ -66,7 +66,7 @@ type PeerConnection struct {
   opt *Option
 }
 
-func NewPeerConnection(pc *webrtc.PeerConnection, ...func(*Option)*Option) *PeerConnection {}
+func NewPeerConnection(pc *webrtc.PeerConnection, opts ...func(*Option)*Option) *PeerConnection {}
 
 func (pc *PeerConnection) AddTransceiverFromTrack(track mediadevices.Track, ...) {
   // step 1: cast track to either VideoTrack or AudioTrack
