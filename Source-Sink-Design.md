@@ -112,3 +112,8 @@ func main() {
 	}
 }
 ```
+
+# Reference
+
+* https://w3c.github.io/mediacapture-main/#the-model-sources-sinks-constraints-and-settings
+* https://chromium.googlesource.com/external/webrtc/
