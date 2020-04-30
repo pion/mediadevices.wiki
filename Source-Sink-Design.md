@@ -9,6 +9,7 @@ Currently, the design is tightly coupled to webrtc.
 
 # Design
 
+Location: [root](https://github.com/pion/mediadevices/tree/e940ad601704eb2751f2d6f5019b1732e1807319)
 ```go
 package mediadevices
 
@@ -43,7 +44,7 @@ type AudioSource interface {
 }
 ```
 
-location: pkg/io/video
+Location: [root/pkg/io/video](https://github.com/pion/mediadevices/tree/e940ad601704eb2751f2d6f5019b1732e1807319/pkg/io/video)
 ```go
 package video
 
@@ -52,15 +53,16 @@ type Writer interface {
 }
 ```
 
-location: pkg/io/audio
+Location: [root/pkg/io/audio](https://github.com/pion/mediadevices/tree/e940ad601704eb2751f2d6f5019b1732e1807319/pkg/io/audio)
 ```go
 package audio
 
 type Writer interface {
   Write(chunk wave.Audio) error
 }
+```
 
-location: pkg/ext/webrtc
+Location: root/pkg/ext/webrtc
 ```go
 package webrtc
 
