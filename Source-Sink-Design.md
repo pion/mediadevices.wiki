@@ -136,8 +136,7 @@ func main() {
 		},
        })
        
-       track := s.GetTracks()[0]
-       videoTrack := track.(mediadevices.VideoTrack)
+       videoTrack := s.GetVideoTracks()[0]
        videoReader := videoTrack.NewReader()
        // Do whatever with this videoReader
 }
