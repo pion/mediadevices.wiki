@@ -55,20 +55,34 @@ type AudioSource interface {
   RemoveSink(audio.Writer)
 }
 
-type SinkOption struct {
+// ext/webrtc
+
+// The whole purpose of this package is to experiment with extending mediadevices to webrtc. And, hopefully, we can come up with good interfaces which later can be merged to the main webrtc package.
+
+type Option struct {
   videoEncoders []codec.VideoEncoderBuilder
   audioEncoders []codec.AudioEncoderBuilder
 }
 
-func WithVideoEncoders(encoders ...codec.VideoEncoderBuilder) func(*SinkOption)*SinkOption
-func WithAudioEncoders(encoders ...codec.AudioEncoderBuilder) func(*SinkOption)*SinkOption
+func WithVideoEncoders(encoders ...codec.VideoEncoderBuilder) func(*Option)*Option
+func WithAudioEncoders(encoders ...codec.AudioEncoderBuilder) func(*Option)*Option
 
-type PeerConnection interface {
-  *webrtc.PeerConnection
+type PeerConnection struct {
+  pc *webrtc.PeerConnection
+  opt *Option
 }
 
-func PeerConnectionSink(pc *webrtc.PeerConnection, ...func(*Option)*Option) PeerConnection {}
+func NewPeerConnection(pc *webrtc.PeerConnection, ...func(*Option)*Option) *PeerConnection {}
 
+func (pc *PeerConnection) AddTransceiverFromTrack(track mediadevices.Track, ...) {
+  // step 1: find common supported codec from pc.opt and mediaengine
+
+  // step 2: get source from track and create an encoder based on it
+
+  // step 3: 
+}
+
+// Overlay some other methods and hide some methods that we can't support
 ```
 
 Example
