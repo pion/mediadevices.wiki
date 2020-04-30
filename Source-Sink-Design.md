@@ -97,12 +97,10 @@ Example
 	})
 
         x264Params, _ := x264.NewParams()
-        webrtcSinkGen := NewWebrtcSinkGen(pc, x264Params)
-        
+        extpc = extwebrtc.NewPeerConnection(pc, extwebrtc.WithVideoEncoders(x264Params))
 
         for _, tracker := range s.GetTracks() {
-		sink := webrtcSinkGen(tracker)
-		_, err = peerConnection.AddTransceiverFromTrack(t,
+		_, err = extpc.AddTransceiverFromTrack(t,
  			webrtc.RtpTransceiverInit{
 				Direction: webrtc.RTPTransceiverDirectionSendonly,
 			},
