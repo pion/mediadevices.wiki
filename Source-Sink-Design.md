@@ -117,7 +117,6 @@ func main() {
 
 ```go
 func main() {
-       ...
        s, err := mediadevices.GetUserMedia(mediadevices.MediaStreamConstraints{
 		Video: func(c *mediadevices.MediaTrackConstraints) {
 			c.FrameFormat = frame.FormatYUY2
