@@ -71,7 +71,7 @@ func (pc *PeerConnection) AddTransceiverFromTrack(track mediadevices.Track, ...)
 
   // step 2: find common supported codec from pc.opt and mediaengine
 
-  // step 3: get a new source from track and create an encoder based on it
+  // step 3: get a new reader from track and create an encoder based on it
 
   // step 4: create an internal track and write samples to it
 }
