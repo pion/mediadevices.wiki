@@ -35,39 +35,40 @@ type Writer interface {
   Write(frame image.Image) error
 }
 
-type Source interface {
-  Transform(fns ...TransformFunc)
-  AddOrUpdateSink(Writer)
-  RemoveSink(Writer)
-}
-
 // package audio
 
 type Writer interface {
   Write(chunk wave.Audio) error
 }
 
-type Source interface {
-  Transform(fns ...TransformFunc)
-  AddOrUpdateSink(Writer)
-  RemoveSink(Writer)
+// package pipeline
+
+type VideoSource interface {
+  Transform(fns ...video.TransformFunc)
+  AddOrUpdateSink(video.Writer)
+  RemoveSink(video.Writer)
 }
 
-// package sink
-type Option struct {
+type AudioSource interface {
+  Transform(fns ...audio.TransformFunc)
+  AddOrUpdateSink(audio.Writer)
+  RemoveSink(audio.Writer)
+}
+
+type SinkOption struct {
   videoEncoders []codec.VideoEncoderBuilder
   audioEncoders []codec.AudioEncoderBuilder
 }
 
-func WithVideoEncoders(encoders ...codec.VideoEncoderBuilder) func(*Option)*Option
-func WithAudioEncoders(encoders ...codec.AudioEncoderBuilder) func(*Option)*Option
+func WithVideoEncoders(encoders ...codec.VideoEncoderBuilder) func(*SinkOption)*SinkOption
+func WithAudioEncoders(encoders ...codec.AudioEncoderBuilder) func(*SinkOption)*SinkOption
 
 type PeerConnection interface {
   *webrtc.PeerConnection
-  
 }
 
-func PeerConnection(pc *webrtc.PeerConnection, ...func(*Option)*Option) PeerConnection {}
+func PeerConnectionSink(pc *webrtc.PeerConnection, ...func(*Option)*Option) PeerConnection {}
+
 ```
 
 Example
