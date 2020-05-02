@@ -53,29 +53,40 @@ Location: root/pkg/ext/webrtc
 // And, hopefully, we can come up with good interfaces which later can be merged to the main webrtc package.
 package webrtc
 
-type Option struct {
-  videoEncoders []codec.VideoEncoderBuilder
-  audioEncoders []codec.AudioEncoderBuilder
+type LocalTrack interface {
+  mediadevices.Track
+  ReadRTP() (*rtp.Packet, error)
 }
 
-func WithVideoEncoders(encoders ...codec.VideoEncoderBuilder) func(*Option)*Option {}
-func WithAudioEncoders(encoders ...codec.AudioEncoderBuilder) func(*Option)*Option {}
+type MediaEngine struct{}
+
+type EncoderBuilder interface {
+  Codec() string
+  Kind() string // audio/video
+  BuildEncoder(mediadevices.Track) (LocalTrack, error)
+}
+
+func (m *MediaEngine) WithEncoders(encoders ...codec.EncoderBuilder) {}
+
+type API struct{}
+
+func NewAPI(options ...func(*API) *API) *API {}
+
+func (api *API) NewPeerConnection(webrtc.Configuration) *webrtc.PeerConnection {}
 
 type PeerConnection struct {
   pc *webrtc.PeerConnection
-  opt *Option
+  api *API
 }
 
-func NewPeerConnection(pc *webrtc.PeerConnection, opts ...func(*Option)*Option) *PeerConnection {}
+func (pc *PeerConnection) AddTransceiverFromTrack(track mediadevices.Track, ...)
+  // step 1: find common supported codec from pc.opt and mediaengine
+ 
+  // step 2: create a local track using the encoder builder
 
-func (pc *PeerConnection) AddTransceiverFromTrack(track mediadevices.Track, ...) {
-  // step 1: cast track to either VideoTrack or AudioTrack
+  // step 2: create a new RTPSender
 
-  // step 2: find common supported codec from pc.opt and mediaengine
-
-  // step 3: get a new reader from track and create an encoder based on it
-
-  // step 4: create an internal track and write samples to it
+  // step 3: replace the RTPSender's local track from step 3 with the local track from step 2
 }
 
 // Overlay some other methods and hide some methods that we can't support
