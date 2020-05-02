@@ -85,8 +85,8 @@ func (pc *PeerConnection) AddTransceiverFromTrack(track mediadevices.Track, ...)
   // note 1.2: as we see here, the EncoderBuilder.BuildEncoder signature is pretty opaque on purpose. 
   //           The idea is to not require the main webrtc package to know the input format from track, 
   //           it only needs to care how to handle the encoded version. This way, we let the users decide
-  //           whatever format they wish which leads to a flexible design. But, since it is opaque, 
-  //           it'll be more error-prone and there's more "magic".
+  //           whatever format they wish, which leads to a flexible design. But, since it is opaque, 
+  //           it'll be more error-prone and feels more "magical".
  
   // step 2: create a local track using the encoder builder
 
