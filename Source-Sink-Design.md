@@ -58,13 +58,13 @@ type LocalTrack interface {
   ReadRTP() (*rtp.Packet, error)
 }
 
-type MediaEngine struct{}
-
 type EncoderBuilder interface {
   Codec() string
   Kind() string // audio/video
   BuildEncoder(mediadevices.Track) (LocalTrack, error)
 }
+
+type MediaEngine struct{}
 
 func (m *MediaEngine) WithEncoders(encoders ...codec.EncoderBuilder) {}
 
@@ -80,7 +80,13 @@ type PeerConnection struct {
 }
 
 func (pc *PeerConnection) AddTransceiverFromTrack(track mediadevices.Track, ...)
-  // step 1: find common supported codec from pc.opt and mediaengine
+  // step 1: find common supported codecs from pc.opt and mediaengine
+  // note 1.1: if there are multiple codecs as the result, try to build in sequential order, if one fail, use the next ones.
+  // note 1.2: as we see here, the EncoderBuilder.BuildEncoder signature is pretty opaque on purpose. 
+               The idea is to not require the main webrtc package to know the input format from track, 
+               it only needs to care how to handle the encoded version. This way, we let the users decide
+               whatever format they wish which leads to a flexible design. But, since it is opaque, 
+               it'll be more error-prone and there's more "magic".
  
   // step 2: create a local track using the encoder builder
 
