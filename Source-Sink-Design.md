@@ -37,13 +37,11 @@ type VideoSource interface {
   // that were created by calling NewReader will get the transformed version.
   Transform(fns ...video.TransformFunc)
   NewReader() video.Reader
-  RemoveReader(video.Reader)
 }
 
 type AudioSource interface {
   Transform(fns ...audio.TransformFunc)
   NewReader() audio.Reader
-  RemoveReader(audio.Reader)
 }
 ```
 
