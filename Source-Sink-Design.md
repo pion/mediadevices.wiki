@@ -45,46 +45,19 @@ type AudioSource interface {
 }
 ```
 
-Location: root/pkg/ext/webrtc
+Location: [root](https://github.com/pion/mediadevices/tree/e940ad601704eb2751f2d6f5019b1732e1807319)
 ```go
-// The whole purpose of this package is to experiment with extending mediadevices to webrtc.
-// And, hopefully, we can come up with good interfaces which later can be merged to the main webrtc package.
-package webrtc
-
-type LocalTrack interface {
-  mediadevices.Track
-  ReadRTP() (*rtp.Packet, error)
-}
-
-type EncoderBuilder interface {
-  Codec() string
-  Kind() string // audio/video
-  BuildEncoder(mediadevices.Track) (LocalTrack, error)
-}
-
-type MediaEngine struct{}
-
-func (m *MediaEngine) WithEncoders(encoders ...codec.EncoderBuilder) {}
-
-type API struct{}
-
-func NewAPI(options ...func(*API) *API) *API {}
-
-func (api *API) NewPeerConnection(webrtc.Configuration) *webrtc.PeerConnection {}
+package mediadevices
 
 type PeerConnection struct {
-  pc *webrtc.PeerConnection
-  api *API
+  *webrtc.PeerConnection
 }
 
-func (pc *PeerConnection) AddTransceiverFromTrack(track mediadevices.Track, ...)
+func EnhancePeerConnection(pc *webrtc.PeerConnection, codecs ...codec.EncoderBuilder) *PeerConnection {}
+
+func (pc *PeerConnection) EnhancedAddTransceiverFromTrack(track Track, ...)
   // step 1: find common supported codecs from pc.opt and mediaengine
   // note 1.1: if there are multiple codecs as the result, try to build in sequential order, if one fail, use the next ones.
-  // note 1.2: as we see here, the EncoderBuilder.BuildEncoder signature is pretty opaque on purpose. 
-  //           The idea is to not require the main webrtc package to know the input format from track, 
-  //           it only needs to care how to handle the encoded version. This way, we let the users decide
-  //           whatever format they wish, which leads to a flexible design. But, since it is opaque, 
-  //           it'll be more error-prone and feels more "magical".
  
   // step 2: create a local track using the encoder builder
 
@@ -92,8 +65,6 @@ func (pc *PeerConnection) AddTransceiverFromTrack(track mediadevices.Track, ...)
 
   // step 3: replace the RTPSender's local track from step 3 with the local track from step 2
 }
-
-// Overlay some other methods and hide some methods that we can't support
 ```
 
 # Example
@@ -121,9 +92,10 @@ func main() {
 	})
 
         x264Params, _ := x264.NewParams()
+        enhancedPC := EnhancePeerConnection(pc, &x264Params)
 
         for _, tracker := range s.GetTracks() {
-		_, err = extpc.AddTransceiverFromTrack(tracker.ToWebRTCTrack(pc, &x264Params)),
+		_, err = enhancedPC.AddTransceiverFromTrack(tracker),
  			webrtc.RtpTransceiverInit{
 				Direction: webrtc.RTPTransceiverDirectionSendonly,
 			},
