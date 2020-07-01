@@ -94,7 +94,7 @@ func main() {
         enhancedPC := EnhancePeerConnection(pc, &x264Params)
 
         for _, tracker := range s.GetTracks() {
-		_, err = enhancedPC.AddTransceiverFromTrack(tracker),
+		_, err = enhancedPC.EnhancedAddTransceiverFromTrack(tracker),
  			webrtc.RtpTransceiverInit{
 				Direction: webrtc.RTPTransceiverDirectionSendonly,
 			},
