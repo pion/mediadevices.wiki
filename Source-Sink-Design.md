@@ -121,10 +121,9 @@ func main() {
 	})
 
         x264Params, _ := x264.NewParams()
-        extpc = extwebrtc.NewPeerConnection(pc, extwebrtc.WithVideoEncoders(x264Params))
 
         for _, tracker := range s.GetTracks() {
-		_, err = extpc.AddTransceiverFromTrack(t,
+		_, err = extpc.AddTransceiverFromTrack(tracker.ToWebRTCTrack(pc, &x264Params)),
  			webrtc.RtpTransceiverInit{
 				Direction: webrtc.RTPTransceiverDirectionSendonly,
 			},
