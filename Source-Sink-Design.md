@@ -77,7 +77,6 @@ package main
 import (
        "github.com/pion/webrtc/v2"
        "github.com/pion/mediadevices"
-       extwebrtc "github.com/pion/mediadevices/pkg/ext/webrtc"
        "github.com/pion/mediadevices/pkg/codec/x264"
 )
 
