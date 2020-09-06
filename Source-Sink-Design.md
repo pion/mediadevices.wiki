@@ -10,6 +10,16 @@
 
 # Design
 
+Location: pkg/io/video and pkg/io/audio
+
+```go
+type Broadcaster struct {}
+
+func (broadcaster *Broadcaster) Source() Reader {}
+func (broadcaster *Broadcaster) ReplaceSource(source Reader) {}
+func (broadcaster *Broadcaster) NewReader() Reader {}
+```
+
 Location: [root](https://github.com/pion/mediadevices/tree/e940ad601704eb2751f2d6f5019b1732e1807319)
 ```go
 package mediadevices
