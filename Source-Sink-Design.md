@@ -51,6 +51,20 @@ type AudioSource interface {
   audio.Reader
   Close() error
 }
+
+func NewVideoTrack(source VideoSource) Track {
+  // 1. shim source to capture error in the stream and report it through the handler
+  //    that's set from OnEnded. 
+  // 2. Wrap source with broadcaster
+  // 3. Fill all necessary fields
+}
+
+// internal video track creation from driver
+func newVideoTrackFromDriver(d driver.Driver) Track {
+  // 1. Retrieve video.Reader from the driver
+  // 2. Wrap the retrieved video.Reader and the driver into a VideoSource
+  // 3. Create track by calling NewVideoTrack
+}
 ```
 
 # Example
