@@ -24,6 +24,21 @@ Location: [root](https://github.com/pion/mediadevices/tree/e940ad601704eb2751f2d
 ```go
 package mediadevices
 
+type videoRef struct {
+  *video.Broadcaster
+  counter uint
+}
+
+type audioRef struct {
+  *audio.Broadcaster
+  counter uint
+}
+
+// refCounters is being used for letting us know when to Close drivers. For example, if 1 driver is being shared to
+// multiple tracks, we don't want to close the driver when there's another track that's still consuming the driver.
+var videoRefCounters map[string]*videoRef
+var audioRefCounters map[string]*audioRef
+
 func GetUserMedia(c MediaStreamConstraints) MediaStream {}
 
 type Track interface {
