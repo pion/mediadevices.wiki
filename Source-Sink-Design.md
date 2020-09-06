@@ -28,30 +28,28 @@ func GetUserMedia(c MediaStreamConstraints) MediaStream {}
 
 type Track interface {
   ID() string
-  Stop()
+  Stop() error
   OnEnded(func(error))
 }
 
 type VideoTrack interface {
   Track
-  VideoSource
+  *video.Broadcaster
 }
 
 type AudioTrack interface {
   Track
-  AudioSource
+  *audio.Broadcaster
 }
 
 type VideoSource interface {
-  // Transform transforms the underlying video source. When the source is transformed, all of the readers
-  // that were created by calling NewReader will get the transformed version.
-  Transform(fns ...video.TransformFunc)
-  NewReader() video.Reader
+  video.Reader
+  Close() error
 }
 
 type AudioSource interface {
-  Transform(fns ...audio.TransformFunc)
-  NewReader() audio.Reader
+  audio.Reader
+  Close() error
 }
 ```
 
