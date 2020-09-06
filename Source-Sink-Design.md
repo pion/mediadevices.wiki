@@ -53,28 +53,6 @@ type AudioSource interface {
 }
 ```
 
-Location: [root](https://github.com/pion/mediadevices/tree/e940ad601704eb2751f2d6f5019b1732e1807319)
-```go
-package mediadevices
-
-type PeerConnection struct {
-  *webrtc.PeerConnection
-}
-
-func EnhancePeerConnection(pc *webrtc.PeerConnection, codecs ...codec.EncoderBuilder) *PeerConnection {}
-
-func (pc *PeerConnection) EnhancedAddTransceiverFromTrack(track Track, ...)
-  // step 1: find common supported codecs from pc.opt and mediaengine
-  // note 1.1: if there are multiple codecs as the result, try to build in sequential order, if one fail, use the next ones.
- 
-  // step 2: create a local track using the encoder builder
-
-  // step 2: create a new RTPSender
-
-  // step 3: replace the RTPSender's local track from step 3 with the local track from step 2
-}
-```
-
 # Example
 
 ## WebRTC
@@ -83,31 +61,53 @@ func (pc *PeerConnection) EnhancedAddTransceiverFromTrack(track Track, ...)
 package main
 
 import (
-       "github.com/pion/webrtc/v2"
-       "github.com/pion/mediadevices"
-       "github.com/pion/mediadevices/pkg/codec/x264"
+	"github.com/pion/mediadevices"
+	"github.com/pion/mediadevices/pkg/codec/openh264"
+	"github.com/pion/mediadevices/pkg/codec/x264"
+	"github.com/pion/mediadevices/pkg/prop"
+
+	// Note: If you don't have a camera or microphone or your adapters are not supported,
+	//       you can always swap your adapters with our dummy adapters below.
+	// _ "github.com/pion/mediadevices/pkg/driver/videotest"
+	_ "github.com/pion/mediadevices/pkg/driver/camera" // This is required to register camera adapter
 )
 
 func main() {
-       ...
-       s, err := mediadevices.GetUserMedia(mediadevices.MediaStreamConstraints{
-		Audio: func(c *mediadevices.MediaTrackConstraints) {},
-		Video: func(c *mediadevices.MediaTrackConstraints) {
-			c.Width = 640
-			c.Height = 480
+	var setting webrtc.SettingEngine
+
+	x264Params, _ := x264.NewParams()
+	openh264Params, _ := openh264.NewParams()
+	rtpTracker, _ := mediadevices.NewRTPTracker(x264Params, openh264Params)
+	rtpTracker.PopulateSetting(&setting)
+
+	// User can still modify setting to their needs here
+
+	api := webrtc.NewAPI(webrtc.WithSettingEngine(&setting))
+
+	// Assume that we have configured the api and have proper config
+	pc, _ := api.NewPeerConnection(peerConnectionConfig)
+
+	mediaStream, _ := mediadevices.GetUserMedia(mediadevices.MediaStreamConstraints{
+		Video: func(constraint *mediadevices.MediaTrackConstraints) {
+			constraint.Width = prop.Int(600)
+			constraint.Height = prop.Int(400)
 		},
 	})
 
-        x264Params, _ := x264.NewParams()
-        enhancedPC := EnhancePeerConnection(pc, &x264Params)
-
-        for _, tracker := range s.GetTracks() {
-		_, err = enhancedPC.EnhancedAddTransceiverFromTrack(tracker),
- 			webrtc.RtpTransceiverInit{
+	for _, mediaTrack := range mediaStream.GetTracks() {
+		// rtpTracker.Track will create LocalRTPTrack, which later can be used for pulling video/audio frames.
+		pc.AddTransceiverFromTrack(rtpTracker.Track(mediaTrack),
+			webrtc.RtpTransceiverInit{
 				Direction: webrtc.RTPTransceiverDirectionSendonly,
 			},
 		)
 	}
+
+	// peerconnection should negotiate with the other peer
+	// peerconnection should set the negotiated codec with LocalRTPTrack.setParameters()
+
+	// mediadevices then will set the codec and attach the encoder to the pipeline. PeerConnection now can start
+	// pulling encoded frames from mediadevices.
 }
 ```
 
