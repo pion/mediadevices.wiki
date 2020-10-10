@@ -130,7 +130,7 @@ func main() {
         videoTrack.TransformSource(transformFn1, transformFn2)
 
 	// rtpTracker.Track will create LocalRTPTrack, which later can be used for pulling video/audio frames.
-        webrtcTrack, _ := rtpTracker.Track(videoTrack)
+        webrtcTrack, _ := rtpTracker.Wrap(videoTrack)
 	pc.AddTransceiverFromTrack(webrtcTrack,
 		webrtc.RtpTransceiverInit{
 			Direction: webrtc.RTPTransceiverDirectionSendonly,
