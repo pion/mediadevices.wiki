@@ -129,15 +129,13 @@ func main() {
         videoTrack := mediaStream.GetVideoTracks()[0].(*mediadevices.VideoTrack)
         videoTrack.TransformSource(transformFn1, transformFn2)
 
-	for _, mediaTrack := range mediaStream.GetTracks() {
-		// rtpTracker.Track will create LocalRTPTrack, which later can be used for pulling video/audio frames.
-                webrtcTrack, _ := rtpTracker.Track(mediaTrack)
-		pc.AddTransceiverFromTrack(webrtcTrack,
-			webrtc.RtpTransceiverInit{
-				Direction: webrtc.RTPTransceiverDirectionSendonly,
-			},
-		)
-	}
+	// rtpTracker.Track will create LocalRTPTrack, which later can be used for pulling video/audio frames.
+        webrtcTrack, _ := rtpTracker.Track(videoTrack)
+	pc.AddTransceiverFromTrack(webrtcTrack,
+		webrtc.RtpTransceiverInit{
+			Direction: webrtc.RTPTransceiverDirectionSendonly,
+		},
+	)
 
 	// peerconnection should negotiate with the other peer
 	// peerconnection should set the negotiated codec with LocalRTPTrack.setParameters()
