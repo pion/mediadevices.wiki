@@ -50,11 +50,13 @@ type Track interface {
 type VideoTrack interface {
   Track
   *video.Broadcaster
+  TransformSource(...video.TransformFunc)
 }
 
 type AudioTrack interface {
   Track
   *audio.Broadcaster
+  TransformSource(...video.TransformFunc)
 }
 
 type VideoSource interface {
