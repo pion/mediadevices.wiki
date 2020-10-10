@@ -129,7 +129,7 @@ func main() {
         videoTrack := mediaStream.GetVideoTracks()[0].(*mediadevices.VideoTrack)
         videoTrack.TransformSource(transformFn1, transformFn2)
 
-	// rtpTracker.Track will create LocalRTPTrack, which later can be used for pulling video/audio frames.
+	// rtpTracker.Wrap will create LocalRTPTrack, which later can be used for pulling video/audio frames.
         webrtcTrack, _ := rtpTracker.Wrap(videoTrack)
 	pc.AddTransceiverFromTrack(webrtcTrack,
 		webrtc.RtpTransceiverInit{
