@@ -125,9 +125,14 @@ func main() {
 		},
 	})
 
+        // Add a custom video transformation
+        videoTrack := mediaStream.GetVideoTracks()[0].(*mediadevices.VideoTrack)
+        videoTrack.TransformSource(transformFn1, transformFn2)
+
 	for _, mediaTrack := range mediaStream.GetTracks() {
 		// rtpTracker.Track will create LocalRTPTrack, which later can be used for pulling video/audio frames.
-		pc.AddTransceiverFromTrack(rtpTracker.Track(mediaTrack),
+                webrtcTrack, _ := rtpTracker.Track(mediaTrack)
+		pc.AddTransceiverFromTrack(webrtcTrack,
 			webrtc.RtpTransceiverInit{
 				Direction: webrtc.RTPTransceiverDirectionSendonly,
 			},
