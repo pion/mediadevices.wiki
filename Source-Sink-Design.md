@@ -45,6 +45,8 @@ type Track interface {
   ID() string
   Stop() error
   OnEnded(func(error))
+  Bind(LocalTrackContext)
+  Unbind(LocalTrackContext)
 }
 
 type VideoTrack interface {
@@ -108,8 +110,8 @@ func main() {
 
 	x264Params, _ := x264.NewParams()
 	openh264Params, _ := openh264.NewParams()
-	rtpTracker, _ := mediadevices.NewRTPTracker(x264Params, openh264Params)
-	rtpTracker.PopulateSetting(&setting)
+	codecSelector, _ := mediadevices.NewCodecSelector(x264Params, openh264Params)
+	codecSelector.Populate(&setting)
 
 	// User can still modify setting to their needs here
 
@@ -123,15 +125,14 @@ func main() {
 			constraint.Width = prop.Int(600)
 			constraint.Height = prop.Int(400)
 		},
+                Codec: codecSelector,
 	})
 
         // Add a custom video transformation
-        videoTrack := mediaStream.GetVideoTracks()[0].(*mediadevices.VideoTrack)
+        videoTrack := mediaStream.GetVideoTracks()[0]
         videoTrack.TransformSource(transformFn1, transformFn2)
 
-	// rtpTracker.Wrap will create LocalRTPTrack, which later can be used for pulling video/audio frames.
-        webrtcTrack, _ := rtpTracker.Wrap(videoTrack)
-	pc.AddTransceiverFromTrack(webrtcTrack,
+	pc.AddTransceiverFromTrack(videoTrack,
 		webrtc.RtpTransceiverInit{
 			Direction: webrtc.RTPTransceiverDirectionSendonly,
 		},
