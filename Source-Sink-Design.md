@@ -84,6 +84,16 @@ func newVideoTrackFromDriver(d driver.Driver) Track {
   // 2. Wrap the retrieved video.Reader and the driver into a VideoSource
   // 3. Create track by calling NewVideoTrack
 }
+
+// CodecSelector is preinitialized with a list of video/audio encoder builders.
+// It is responsible to find desired codec and create a generic encoded Reader
+type CodecSelector struct {
+}
+
+func (selector *CodecSelector) Populate(...) {}
+
+func (selector *CodecSelector) selectVideoCodec(name string, track *VideoTrack) (codec.ReadCloser, err) {}
+func (selector *CodecSelector) selectVideoCodec(name string, track *AudioTrack) (codec.ReadCloser, err) {}
 ```
 
 # Example
